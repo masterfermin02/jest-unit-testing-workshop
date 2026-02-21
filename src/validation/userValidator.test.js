@@ -7,57 +7,47 @@ const { validateEmail, validatePassword, validateUser } = require('./userValidat
 //   • toEqual() for object comparison
 //   • Testing return shapes (not just booleans)
 //   • Covering multiple failure modes
+//
+// Reference: exercises/exercise-1-pure-functions.md
 // ─────────────────────────────────────────────
 
 describe('validateEmail()', () => {
   it('accepts a valid email address', () => {
-    expect(validateEmail('user@example.com')).toEqual({ valid: true });
+    // TODO
   });
 
   it('rejects an empty string', () => {
-    expect(validateEmail('')).toEqual({ valid: false, error: 'Email is required' });
+    // TODO
   });
 
   it('rejects an address without @', () => {
-    const result = validateEmail('notanemail.com');
-    expect(result.valid).toBe(false);
-    expect(result.error).toMatch(/invalid/i);
+    // TODO
   });
 
   it('rejects an address without domain extension', () => {
-    expect(validateEmail('user@domain')).toEqual({
-      valid: false,
-      error: 'Email format is invalid',
-    });
+    // TODO
   });
 });
 
 describe('validatePassword()', () => {
   it('accepts a strong password', () => {
-    expect(validatePassword('Secure123')).toEqual({ valid: true });
+    // TODO
   });
 
   it('rejects passwords shorter than 8 characters', () => {
-    expect(validatePassword('Ab1')).toEqual({
-      valid: false,
-      error: 'Password must be at least 8 characters',
-    });
+    // TODO
   });
 
   it('rejects passwords with no uppercase letter', () => {
-    const result = validatePassword('lowercase1');
-    expect(result.valid).toBe(false);
-    expect(result.error).toMatch(/uppercase/i);
+    // TODO
   });
 
   it('rejects passwords with no digit', () => {
-    const result = validatePassword('NoDigitsHere');
-    expect(result.valid).toBe(false);
-    expect(result.error).toMatch(/digit/i);
+    // TODO
   });
 
   it('rejects an empty password', () => {
-    expect(validatePassword('')).toEqual({ valid: false, error: 'Password is required' });
+    // TODO
   });
 });
 
@@ -65,23 +55,18 @@ describe('validateUser()', () => {
   const validUser = { name: 'Jane Doe', email: 'jane@example.com', password: 'Secure123' };
 
   it('accepts a valid user object', () => {
-    expect(validateUser(validUser)).toEqual({ valid: true, errors: [] });
+    // TODO
   });
 
   it('collects multiple errors at once', () => {
-    const result = validateUser({ name: '', email: 'bad', password: 'weak' });
-    expect(result.valid).toBe(false);
-    expect(result.errors.length).toBeGreaterThan(1);
+    // TODO
   });
 
   it('includes a name error when name is missing', () => {
-    const result = validateUser({ ...validUser, name: '' });
-    expect(result.errors).toContain('Name is required');
+    // TODO
   });
 
   it('handles a null user gracefully', () => {
-    const result = validateUser(null);
-    expect(result.valid).toBe(false);
-    expect(result.errors.length).toBeGreaterThan(0);
+    // TODO
   });
 });
